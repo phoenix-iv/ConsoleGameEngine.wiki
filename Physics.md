@@ -7,9 +7,11 @@ The game engine's API for Box2D aims to be as simple as possible.  Due to this, 
 ## Collision Filtering
 The information in this section was taken from https://www.iforce2d.net/b2dtut/collision-filtering.  It is duplicated here in case that link ever goes stale.
 By default all the fixtures collide with all the other fixtures.  It's also possible to set up 'collision filters' to provide finer control over which fixtures can collide with each other. Collision filtering is implemented by setting some flags in the fixture definition when we create the fixture. These flags are:
+
 * categoryBits
 * maskBits
 * groupIndex
+
 Each of the 'bits' values are a 16 bit integer so you can have up to 16 different categories for collision. There is a little more to it than that though, because it is the combination of these values that determines whether two fixtures will collide. The group index can be used to override the category/mask settings for a given set of fixtures.
 
 ### Category and Mask Bits
