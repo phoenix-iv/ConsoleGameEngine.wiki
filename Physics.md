@@ -2,7 +2,7 @@
 The physics within the game engine is currently integrated with the Box2D physics engine.  However, you are not tied to this physics engine.  You can implement your own if you so choose.
 
 # Box2D Physics
-The game engine's API for Box2D aims to be as simple as possible.  Due to this, some assumptions are made which may not fit your game.  Currently there is no way to override the default body configuration, but this will be added in the future, before the first beta release.  You can interact with the Box2D World directly if needed.
+The game engine's API for Box2D aims to be as simple as possible.  Due to this, some assumptions are made which may not fit all of your game objects.  You can provide a callback when adding game objects via `Box2dPhysics` to adjust the physics body and fixture.  You can also interact with the Box2D World directly if needed.
 
 ## Collision Filtering
 The information in this section was taken from https://www.iforce2d.net/b2dtut/collision-filtering.  It is duplicated here in case that link ever goes stale.
