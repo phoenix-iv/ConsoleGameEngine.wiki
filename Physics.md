@@ -45,3 +45,13 @@ Since the default category for a fixture is 1, this arrangement means we don't n
 | Enemy ship        | ENEMY_SHIP                | BOUNDARY \| FRIENDLY_SHIP \| ENEMY_SHIP |
 | Friendly aircraft | FRIENDLY_AIRCRAFT         | BOUNDARY \| ENEMY_AIRCRAFT              |
 | Enemy aircraft    | ENEMY_AIRCRAFT            | BOUNDARY \| FRIENDLY_AIRCRAFT           |
+
+### Using Group Indexes
+The groupIndex flag of a fixture can be used to override the category and mask settings above. As the name implies it can be useful to group together fixtures that should either always collide, or never collide. The groupIndex is used as a signed integer instead of a bitflag. Here's how it works - read it slowly because it can be a bit confusing at first. When checking two fixtures to see if they should collide:
+
+* if either fixture has a groupIndex of zero, use the category/mask rules as above
+* if both groupIndex values are non-zero but different, use the category/mask rules as above
+* if both groupIndex values are the same and positive, collide
+* if both groupIndex values are the same and negative, don't collide
+
+The default value for the groupIndex is zero, so it has not been playing a part in anything so far. Let's try a simple example where we override the category/mask settings above. We will put the boundary walls and one vehicle into the same group, and make the group value negative. If you paid attention to the explanation above, you'll see that this will specify that one sneaky vehicle can escape from the boundary fence.
